@@ -722,16 +722,28 @@ nav {
   nav { height: 48px; padding: 0 16px; }
   .nav-brand { font-size: 16px; }
 
-  /* ── Subheader: single row, tighter ── */
+  /* ── Subheader: two rows on mobile ── */
   .subheader {
-    height: 44px;
-    padding: 0 16px;
-    gap: 10px;
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 16px;
+    gap: 8px;
+    row-gap: 7px;
   }
-  .subheader-sep { display: none; }
+  .subheader-sep    { display: none; }
+  .subheader-spacer { display: none; }
   .model-brand-label { display: none; }
+  /* Row 1: model name full width */
+  .model-identity { width: 100%; }
   .model-name { font-size: 13px; letter-spacing: 0.06em; }
-  .tab-btn { font-size: 10px; padding: 4px 10px; letter-spacing: 0.08em; }
+  /* Row 2: both tab groups side by side, each half width */
+  .subheader .tab-group {
+    flex: 1;
+    justify-content: center;
+  }
+  /* angle tabs right-aligned */
+  #angleTabs { margin-left: 0 !important; }
+  .tab-btn { font-size: 10px; padding: 4px 10px; letter-spacing: 0.06em; }
 
   /* ── Stage: flex:1 fills remaining height ── */
   .car-wrap { width: 96vw; }
